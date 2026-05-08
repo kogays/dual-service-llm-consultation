@@ -1,0 +1,18 @@
+"""Точка запуска Telegram-бота (отдельный процесс)."""
+
+import asyncio
+import logging
+
+from app.bot.dispatcher import create_bot, create_dispatcher
+
+
+async def main() -> None:
+    """Запускает polling Telegram-бота."""
+    logging.basicConfig(level=logging.INFO)
+    bot = create_bot()
+    dp = create_dispatcher()
+
+    await dp.start_polling(bot)
+
+if __name__ == "__main__":
+    asyncio.run(main())
